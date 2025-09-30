@@ -1,0 +1,276 @@
+{
+  "results": [
+    {
+      "model_name": "wizardlm2",
+      "total_time": 0.0,
+      "first_token_time": null,
+      "tokens_per_second": 0.0,
+      "total_tokens": 0,
+      "response": "Error: Ollama API HTTP error: Client error '404 Not Found' for url 'http://localhost:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "start_metrics": {
+        "cpu_percent": [
+          56.9,
+          6.1,
+          42.0,
+          7.8,
+          42.0,
+          7.8,
+          37.3,
+          7.8
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 62.8,
+        "swap_percent": 90.3,
+        "disk_usage": 49.1,
+        "network": {
+          "bytes_sent": 1414018048,
+          "bytes_recv": 1861040128
+        }
+      },
+      "end_metrics": {
+        "cpu_percent": [
+          49.0,
+          2.0,
+          40.0,
+          2.0,
+          32.0,
+          4.0,
+          32.0,
+          2.0
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 62.8,
+        "swap_percent": 90.3,
+        "disk_usage": 49.1,
+        "network": {
+          "bytes_sent": 1414018048,
+          "bytes_recv": 1861042176
+        }
+      },
+      "max_memory_used": null,
+      "max_gpu_memory_used": null
+    },
+    {
+      "model_name": "nemotron-mini",
+      "total_time": 0.0,
+      "first_token_time": null,
+      "tokens_per_second": 0.0,
+      "total_tokens": 0,
+      "response": "Error: Ollama API HTTP error: Client error '404 Not Found' for url 'http://localhost:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "start_metrics": {
+        "cpu_percent": [
+          56.9,
+          2.0,
+          26.0,
+          2.0,
+          28.0,
+          2.0,
+          30.8,
+          2.0
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 62.7,
+        "swap_percent": 90.3,
+        "disk_usage": 49.1,
+        "network": {
+          "bytes_sent": 1414022144,
+          "bytes_recv": 1861048320
+        }
+      },
+      "end_metrics": {
+        "cpu_percent": [
+          81.6,
+          0.0,
+          54.9,
+          3.9,
+          46.0,
+          2.0,
+          54.0,
+          3.9
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 62.7,
+        "swap_percent": 90.3,
+        "disk_usage": 49.1,
+        "network": {
+          "bytes_sent": 1414022144,
+          "bytes_recv": 1861049344
+        }
+      },
+      "max_memory_used": null,
+      "max_gpu_memory_used": null
+    },
+    {
+      "model_name": "llama3.2",
+      "total_time": 0.0,
+      "first_token_time": null,
+      "tokens_per_second": 0.0,
+      "total_tokens": 0,
+      "response": "Error: Ollama API HTTP error: Client error '404 Not Found' for url 'http://localhost:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "start_metrics": {
+        "cpu_percent": [
+          66.0,
+          0.0,
+          45.1,
+          2.0,
+          43.1,
+          3.9,
+          52.9,
+          0.0
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 62.6,
+        "swap_percent": 90.0,
+        "disk_usage": 49.1,
+        "network": {
+          "bytes_sent": 1414023168,
+          "bytes_recv": 1861050368
+        }
+      },
+      "end_metrics": {
+        "cpu_percent": [
+          63.5,
+          4.0,
+          47.1,
+          2.0,
+          42.0,
+          2.0,
+          52.0,
+          5.9
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 62.5,
+        "swap_percent": 90.0,
+        "disk_usage": 49.1,
+        "network": {
+          "bytes_sent": 1414023168,
+          "bytes_recv": 1861053440
+        }
+      },
+      "max_memory_used": null,
+      "max_gpu_memory_used": null
+    },
+    {
+      "model_name": "mistral:latest",
+      "total_time": 43.8364782333374,
+      "first_token_time": 22.989164113998413,
+      "tokens_per_second": 0.6387374426147708,
+      "total_tokens": 28,
+      "response": " I don't have a personal name. I am a model of the Mistral AI platform. How can I assist you today?",
+      "start_metrics": {
+        "cpu_percent": [
+          58.0,
+          4.1,
+          40.0,
+          7.8,
+          37.3,
+          6.0,
+          37.3,
+          4.0
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 63.2,
+        "swap_percent": 90.0,
+        "disk_usage": 49.1,
+        "network": {
+          "bytes_sent": 1414023168,
+          "bytes_recv": 1861053440
+        }
+      },
+      "end_metrics": {
+        "cpu_percent": [
+          100.0,
+          7.7,
+          100.0,
+          7.7,
+          100.0,
+          2.0,
+          100.0,
+          8.0
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 68.7,
+        "swap_percent": 86.6,
+        "disk_usage": 50.3,
+        "network": {
+          "bytes_sent": 1414320128,
+          "bytes_recv": 1861251072
+        }
+      },
+      "max_memory_used": 86.0,
+      "max_gpu_memory_used": 0.0
+    },
+    {
+      "model_name": "deepseek-r1:7b",
+      "total_time": 65.05553889274597,
+      "first_token_time": 18.122848749160767,
+      "tokens_per_second": 1.2758329484725077,
+      "total_tokens": 83,
+      "response": "<think>\nGreetings! I'm DeepSeek-R1, an artificial intelligence assistant created by DeepSeek. I'm at your service and would be delighted to assist you with any inquiries or tasks you may have.\n</think>\n\nGreetings! I'm DeepSeek-R1, an artificial intelligence assistant created by DeepSeek. I'm at your service and would be delighted to assist you with any inquiries or tasks you may have.",
+      "start_metrics": {
+        "cpu_percent": [
+          94.6,
+          5.4,
+          91.2,
+          5.4,
+          91.2,
+          7.0,
+          92.9,
+          7.1
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 68.8,
+        "swap_percent": 86.8,
+        "disk_usage": 50.3,
+        "network": {
+          "bytes_sent": 1414323200,
+          "bytes_recv": 1861257216
+        }
+      },
+      "end_metrics": {
+        "cpu_percent": [
+          86.0,
+          15.7,
+          76.5,
+          15.7,
+          71.4,
+          19.6,
+          74.0,
+          17.6
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 65.1,
+        "swap_percent": 93.1,
+        "disk_usage": 50.3,
+        "network": {
+          "bytes_sent": 1414620160,
+          "bytes_recv": 1861569536
+        }
+      },
+      "max_memory_used": 83.9,
+      "max_gpu_memory_used": 0.0
+    }
+  ],
+  "system_info": {
+    "platform": "macOS-12.7.4-x86_64-i386-64bit",
+    "processor": "i386",
+    "python_version": "3.10.0",
+    "cpu": {
+      "physical_cores": 4,
+      "total_cores": 8,
+      "max_frequency": 2200,
+      "min_frequency": 2200,
+      "current_frequency": 2200
+    },
+    "memory": {
+      "total": 16.0,
+      "available": 6.105663299560547,
+      "used": 8.483928680419922,
+      "percent_used": 61.8
+    },
+    "gpu": []
+  },
+  "timestamp": "2025-03-04 22:05:50.040904",
+  "prompt": "What's your name?",
+  "id": "f0f0361f-69ce-46da-8e08-f15b9b650019"
+}

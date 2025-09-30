@@ -1,0 +1,1 @@
+"""API endpoints for the Ollama Benchmark application."""

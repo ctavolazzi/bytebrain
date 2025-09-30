@@ -1,1 +1,1 @@
-"""Pydantic models for the benchmarking application."""
+"""Pydantic models for the Ollama Benchmark application."""

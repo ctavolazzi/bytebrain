@@ -1,0 +1,7 @@
+# Work Efforts Management
+# Apply rules to work-efforts/**/*.md
+
+- Enforce complete frontmatter on every file creation and update.
+- Include timestamps (created, last_updated, due_date) in consistent format (YYYY-MM-DD HH:mm).
+- Require consistent use of tags for categorization (feature, bugfix, refactor, documentation, testing, devops).
+- Ensure clear linking between related work efforts and GitHub Issues/Pull Requests. 

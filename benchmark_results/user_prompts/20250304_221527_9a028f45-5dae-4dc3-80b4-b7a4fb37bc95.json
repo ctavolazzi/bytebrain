@@ -1,0 +1,276 @@
+{
+  "results": [
+    {
+      "model_name": "wizardlm2",
+      "total_time": 0.0,
+      "first_token_time": null,
+      "tokens_per_second": 0.0,
+      "total_tokens": 0,
+      "response": "Error: Ollama API HTTP error: Client error '404 Not Found' for url 'http://localhost:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "start_metrics": {
+        "cpu_percent": [
+          68.6,
+          4.0,
+          35.3,
+          4.1,
+          36.5,
+          7.8,
+          39.2,
+          5.9
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 55.6,
+        "swap_percent": 73.6,
+        "disk_usage": 44.6,
+        "network": {
+          "bytes_sent": 1418998784,
+          "bytes_recv": 1865149440
+        }
+      },
+      "end_metrics": {
+        "cpu_percent": [
+          70.0,
+          22.0,
+          56.0,
+          21.2,
+          62.0,
+          22.0,
+          62.0,
+          18.4
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 55.6,
+        "swap_percent": 73.7,
+        "disk_usage": 44.6,
+        "network": {
+          "bytes_sent": 1419000832,
+          "bytes_recv": 1865151488
+        }
+      },
+      "max_memory_used": null,
+      "max_gpu_memory_used": null
+    },
+    {
+      "model_name": "nemotron-mini",
+      "total_time": 0.0,
+      "first_token_time": null,
+      "tokens_per_second": 0.0,
+      "total_tokens": 0,
+      "response": "Error: Ollama API HTTP error: Client error '404 Not Found' for url 'http://localhost:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "start_metrics": {
+        "cpu_percent": [
+          58.0,
+          0.0,
+          27.5,
+          3.8,
+          23.1,
+          0.0,
+          26.0,
+          2.0
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 55.3,
+        "swap_percent": 73.4,
+        "disk_usage": 44.6,
+        "network": {
+          "bytes_sent": 1419004928,
+          "bytes_recv": 1865157632
+        }
+      },
+      "end_metrics": {
+        "cpu_percent": [
+          64.0,
+          12.2,
+          54.0,
+          10.2,
+          51.0,
+          13.7,
+          50.0,
+          12.0
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 55.7,
+        "swap_percent": 72.6,
+        "disk_usage": 44.6,
+        "network": {
+          "bytes_sent": 1419004928,
+          "bytes_recv": 1865159680
+        }
+      },
+      "max_memory_used": null,
+      "max_gpu_memory_used": null
+    },
+    {
+      "model_name": "llama3.2",
+      "total_time": 0.0,
+      "first_token_time": null,
+      "tokens_per_second": 0.0,
+      "total_tokens": 0,
+      "response": "Error: Ollama API HTTP error: Client error '404 Not Found' for url 'http://localhost:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "start_metrics": {
+        "cpu_percent": [
+          56.9,
+          6.0,
+          40.0,
+          4.0,
+          38.0,
+          4.1,
+          37.3,
+          5.9
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 55.1,
+        "swap_percent": 74.4,
+        "disk_usage": 44.6,
+        "network": {
+          "bytes_sent": 1419006976,
+          "bytes_recv": 1865160704
+        }
+      },
+      "end_metrics": {
+        "cpu_percent": [
+          62.0,
+          0.0,
+          37.3,
+          4.0,
+          38.5,
+          3.9,
+          32.7,
+          2.0
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 55.0,
+        "swap_percent": 74.7,
+        "disk_usage": 44.6,
+        "network": {
+          "bytes_sent": 1419006976,
+          "bytes_recv": 1865160704
+        }
+      },
+      "max_memory_used": null,
+      "max_gpu_memory_used": null
+    },
+    {
+      "model_name": "deepseek-r1:7b",
+      "total_time": 40.162354946136475,
+      "first_token_time": 19.99782681465149,
+      "tokens_per_second": 1.1453511643351753,
+      "total_tokens": 46,
+      "response": "<think>\n\n</think>\n\nI'm an AI assistant created by DeepSeek, so I don't have personal preferences or emotions. I'm here to help you with information and answer questions! Let me know how I can assist you.",
+      "start_metrics": {
+        "cpu_percent": [
+          52.0,
+          5.9,
+          43.1,
+          0.0,
+          28.0,
+          2.0,
+          41.2,
+          3.9
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 55.2,
+        "swap_percent": 74.8,
+        "disk_usage": 44.6,
+        "network": {
+          "bytes_sent": 1419006976,
+          "bytes_recv": 1865160704
+        }
+      },
+      "end_metrics": {
+        "cpu_percent": [
+          96.2,
+          66.0,
+          98.0,
+          56.9,
+          98.0,
+          73.5,
+          96.0,
+          62.0
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 60.4,
+        "swap_percent": 88.8,
+        "disk_usage": 45.6,
+        "network": {
+          "bytes_sent": 1419152384,
+          "bytes_recv": 1865354240
+        }
+      },
+      "max_memory_used": 83.9,
+      "max_gpu_memory_used": 0.0
+    },
+    {
+      "model_name": "mistral:latest",
+      "total_time": 202.2706708908081,
+      "first_token_time": 20.82806372642517,
+      "tokens_per_second": 0.43011673228179115,
+      "total_tokens": 87,
+      "response": " My favorite book is \"To Kill a Mockingbird\" by Harper Lee. It's a powerful novel that explores themes of racial injustice, moral growth, and human nature through the eyes of a young girl growing up in the American South during the Great Depression. The story is beautifully written and its characters are unforgettable, making it a classic that continues to resonate with readers around the world.",
+      "start_metrics": {
+        "cpu_percent": [
+          94.1,
+          41.2,
+          92.2,
+          54.0,
+          92.0,
+          58.8,
+          90.0,
+          60.0
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 60.0,
+        "swap_percent": 89.2,
+        "disk_usage": 45.6,
+        "network": {
+          "bytes_sent": 1419153408,
+          "bytes_recv": 1865355264
+        }
+      },
+      "end_metrics": {
+        "cpu_percent": [
+          100.0,
+          64.0,
+          100.0,
+          51.0,
+          98.0,
+          63.3,
+          100.0,
+          49.0
+        ],
+        "cpu_freq": 2200.0,
+        "memory_percent": 78.4,
+        "swap_percent": 75.0,
+        "disk_usage": 46.6,
+        "network": {
+          "bytes_sent": 1422905344,
+          "bytes_recv": 1868454912
+        }
+      },
+      "max_memory_used": 89.7,
+      "max_gpu_memory_used": 0.0
+    }
+  ],
+  "system_info": {
+    "platform": "macOS-12.7.4-x86_64-i386-64bit",
+    "processor": "i386",
+    "python_version": "3.10.0",
+    "cpu": {
+      "physical_cores": 4,
+      "total_cores": 8,
+      "max_frequency": 2200,
+      "min_frequency": 2200,
+      "current_frequency": 2200
+    },
+    "memory": {
+      "total": 16.0,
+      "available": 7.069805145263672,
+      "used": 5.6167449951171875,
+      "percent_used": 55.8
+    },
+    "gpu": []
+  },
+  "timestamp": "2025-03-04 22:15:27.863037",
+  "prompt": "what's your favorite book?",
+  "id": "9a028f45-5dae-4dc3-80b4-b7a4fb37bc95"
+}

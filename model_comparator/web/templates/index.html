@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Model Comparator | ByteBrain</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Compare different language models side by side with visual metrics">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <!-- Preload fonts for better performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="logo-icon">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <h1>Model Comparator</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/" class="active">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        Home
+                    </a></li>
+                    <li><a href="/comparisons">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        Comparisons
+                    </a></li>
+                    <li><a href="#about">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        About
+                    </a></li>
+                </ul>
+            </nav>
+            <div class="theme-toggle" id="theme-toggle" title="Toggle dark mode">
+                <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="hero">
+            <h2>Compare AI Models Efficiently</h2>
+            <p>Analyze how different language models respond to the same prompt with detailed metrics and visualizations.</p>
+        </div>
+
+        <div class="grid-layout">
+            <div class="card create-comparison-card">
+                <div class="card-header">
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                        New Comparison
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form id="comparison-form">
+                        <div class="form-group">
+                            <label for="topic">Prompt or Question</label>
+                            <div class="input-with-counter">
+                                <textarea id="topic" name="topic" placeholder="Enter your prompt or question here..." required></textarea>
+                                <div class="character-counter"><span id="prompt-char-count">0</span> chars</div>
+                            </div>
+                            <div class="prompt-templates">
+                                <button type="button" class="template-chip" data-template="Compare these two poems and analyze their themes:">Poetry Analysis</button>
+                                <button type="button" class="template-chip" data-template="Explain the following concept in simple terms:">Simple Explanation</button>
+                                <button type="button" class="template-chip" data-template="Write a function that:">Code Generation</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group models-section">
+                            <div class="section-header">
+                                <label>Models to Compare</label>
+                                <span class="tooltip" data-tooltip="Select at least two models to compare their responses">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                </span>
+                            </div>
+
+                            <div id="models-container" class="models-grid"></div>
+
+                            <div class="models-actions">
+                                <div class="model-quick-select">
+                                    <button type="button" class="model-chip" data-model="gpt-4">GPT-4</button>
+                                    <button type="button" class="model-chip" data-model="gpt-3.5-turbo">GPT-3.5</button>
+                                    <button type="button" class="model-chip" data-model="claude-3-opus">Claude 3 Opus</button>
+                                    <button type="button" class="model-chip" data-model="claude-3-sonnet">Claude 3 Sonnet</button>
+                                    <button type="button" class="model-chip" data-model="llama-3-70b">Llama 3 70B</button>
+                                </div>
+                                <button type="button" id="add-model" class="button secondary">
+                                    <svg class="button-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    Add Custom Model
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group advanced-options">
+                            <details>
+                                <summary>Advanced Options</summary>
+                                <div class="options-grid">
+                                    <div class="option">
+                                        <label for="temperature">Temperature</label>
+                                        <input type="range" id="temperature" name="temperature" min="0" max="1" step="0.1" value="0.7">
+                                        <div class="range-labels">
+                                            <span>0.0</span>
+                                            <span>0.7</span>
+                                            <span>1.0</span>
+                                        </div>
+                                    </div>
+                                    <div class="option">
+                                        <label for="max-tokens">Max Tokens</label>
+                                        <input type="number" id="max-tokens" name="max_tokens" value="1000" min="10" max="4000">
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <button type="submit" class="button primary">
+                            <svg class="button-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            Run Comparison
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card recent-card">
+                <div class="card-header">
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 19 10 13 16 19"></polyline><polyline points="4 7 10 13 16 7"></polyline></svg>
+                        Recent Comparisons
+                    </h2>
+                    <a href="/comparisons" class="view-all">View All</a>
+                </div>
+                <div class="card-body">
+                    <div id="comparisons-list-container" class="loading">
+                        <div class="comparisons-loading">
+                            <svg class="loading-spinner" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>
+                            <span>Loading recent comparisons...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card about-card" id="about">
+            <div class="card-header">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    About Model Comparator
+                </h2>
+            </div>
+            <div class="card-body">
+                <p class="about-intro">
+                    Model Comparator is a powerful tool for comparing different language models side by side.
+                    Simply enter a prompt, select models, and get detailed comparisons of their responses and performance metrics.
+                </p>
+
+                <div class="features">
+                    <div class="feature">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        <h3>Side-by-Side Responses</h3>
+                        <p>Compare how different models respond to the same prompt with a clean, side-by-side view.</p>
+                    </div>
+                    <div class="feature">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        <h3>Performance Metrics</h3>
+                        <p>Analyze response time, token usage, and other key metrics with interactive visualizations.</p>
+                    </div>
+                    <div class="feature">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                        <h3>Model Customization</h3>
+                        <p>Fine-tune parameters like temperature and token limits to optimize model performance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 ByteBrain Model Comparator | <a href="https://github.com/bytebrain/model-comparator" target="_blank">GitHub</a></p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

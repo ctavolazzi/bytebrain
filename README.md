@@ -1,107 +1,186 @@
-# Ollama Model Benchmarker
+# Ollama Benchmark
 
-A FastAPI-based application for benchmarking local Large Language Models (LLMs) via Ollama. This tool helps you compare different models' performance, resource usage, and response quality.
+A modern benchmarking tool for Ollama language models built with FastAPI.
 
 ## Features
 
-- Benchmark multiple Ollama models in parallel
-- Collect detailed system metrics (CPU, memory, GPU usage)
-- Track timing metrics (time to first token, total time)
-- Store results in MongoDB (with JSON file fallback)
-- Simple web interface for running benchmarks and viewing results
+- 🚀 Benchmark multiple Ollama models simultaneously
+- 📊 Visualize performance metrics with charts
+- 🔍 Compare response quality and speed
+- 💾 Store and retrieve benchmark history
+- 📱 Responsive design for desktop and mobile
+- ⚡ Built with FastAPI for high performance
+- 📝 Comprehensive logging with request tracing
+- 🧩 Implemented with design patterns for maintainability
+- 🔄 Connection pooling for efficient API communication
+- 🧪 Test-driven development approach
 
-## Prerequisites
+## Screenshots
 
-- Python 3.10 or higher
-- Ollama installed and running locally
-- MongoDB (optional)
+(Screenshots will be added once the application is running)
+
+## Requirements
+
+- Python 3.9 or higher
+- [Ollama](https://ollama.ai) installed and running
+- The models you want to benchmark should be pulled into Ollama
 
 ## Installation
 
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd ollama-benchmarker
-```
+### Using Poetry (recommended)
 
-2. Install dependencies using Poetry:
 ```bash
+# Clone the repository
+git clone https://github.com/yourusername/ollama-benchmark.git
+cd ollama-benchmark
+
+# Install dependencies
 poetry install
+
+# Run the application
+poetry run uvicorn app.main:app --reload
 ```
 
-Or using pip:
+### Using pip
+
 ```bash
+# Clone the repository
+git clone https://github.com/yourusername/ollama-benchmark.git
+cd ollama-benchmark
+
+# Create a virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
 pip install -r requirements.txt
-```
 
-## Configuration
-
-The application uses environment variables for configuration:
-
-- `MONGODB_URL`: MongoDB connection URL (default: "mongodb://localhost:27017")
-- `PORT`: Port to run the FastAPI server (default: 8000)
-
-Create a `.env` file in the project root:
-```
-MONGODB_URL=mongodb://localhost:27017
-PORT=8000
+# Run the application
+uvicorn app.main:app --reload
 ```
 
 ## Usage
 
-1. Start the FastAPI server:
-```bash
-poetry run uvicorn app.main:app --reload
-```
-
-2. Open your browser and navigate to:
-```
-http://localhost:8000/api/benchmarks/
-```
-
-3. Enter a prompt and select the models you want to benchmark.
-
-4. View the results in real-time, including:
-   - System information
-   - Response timing
-   - Resource usage
-   - Model outputs
-
-## API Endpoints
-
-- `POST /api/benchmarks/run`: Run benchmarks
-  ```json
-  {
-    "prompt": "Your prompt here",
-    "models": ["wizardlm2", "nemotron-mini"],
-    "parameters": {}
-  }
-  ```
-
-- `GET /api/benchmarks/history`: Get benchmark history
-- `GET /api/benchmarks/history/{id}`: Get specific benchmark result
-- `GET /api/benchmarks/`: Web UI
+1. Make sure Ollama is running locally (default: http://localhost:11434)
+2. Start the application with `uvicorn app.main:app --reload`
+3. Open your browser at http://localhost:8000
+4. Enter a prompt and select the models you want to benchmark
+5. View and compare the results
 
 ## Development
 
-1. Install development dependencies:
-```bash
-poetry install --with dev
+### Project Structure
+
+```
+ollama-benchmark/
+├── app/
+│   ├── api/             # API endpoints
+│   ├── core/            # Core functionality
+│   │   ├── logger.py    # Comprehensive logging utility
+│   │   ├── patterns.py  # Design pattern implementations
+│   │   ├── benchmarking.py  # Benchmarking utilities
+│   │   └── ollama_client.py  # Ollama API client
+│   ├── db/              # Database models (future)
+│   ├── models/          # Pydantic models
+│   ├── static/          # Static files (CSS, JS)
+│   ├── templates/       # HTML templates
+│   └── main.py          # Application entry point
+├── benchmark_results/   # Stored benchmark results
+├── docs/                # Comprehensive documentation
+├── tests/               # Unit tests
+│   ├── test_api/        # API endpoint tests
+│   ├── test_core/       # Core functionality tests
+│   └── utils/           # Test utilities
+├── work-efforts/        # Structured work effort tracking
+│   ├── active/          # Current ongoing work efforts
+│   ├── completed/       # Finished work efforts
+│   ├── templates/       # Work effort templates
+│   └── scripts/         # Automation scripts
+├── .cursor/rules/       # Coding standards and guidelines
+├── pyproject.toml       # Dependencies
+├── devlog.md            # Development log
+└── README.md            # This file
 ```
 
-2. Run tests:
+### Design Patterns
+
+The application implements several design patterns for maintainability and extensibility:
+
+- **Singleton**: Used for shared service instances like the OllamaClient
+- **Factory**: Allows creation of different benchmark strategies
+- **Observer**: Implements event-driven architecture for async operations
+- **Strategy**: Enables interchangeable algorithms for different benchmarking approaches
+
+### Logging
+
+The application includes a comprehensive logging system with:
+
+- Request ID tracking for traceability across components
+- Structured log format with timestamps and context
+- Performance monitoring of critical operations
+- Multiple log levels (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+- Console and file output
+
+### Work Efforts Tracking System
+
+Manage development clearly and effectively with our Obsidian-inspired Work Efforts system.
+
+#### Creating New Work Efforts
+
+Navigate to `work-efforts/scripts/` and run:
 ```bash
-poetry run pytest
+python new_work_effort.py
 ```
+
+#### Folder Structure
+
+- `active/`: Current ongoing work efforts.
+- `completed/`: Finished or archived work efforts.
+- `templates/`: Markdown templates used to create new work efforts.
+- `scripts/`: Automation scripts for ease of use.
+
+This ensures consistent formatting, tracking, and visibility into the project's development workflow.
+
+### Running Tests
+
+```bash
+# Run all tests
+poetry run pytest
+
+# Run with coverage report
+poetry run pytest --cov=app
+
+# Run specific test file
+poetry run pytest tests/test_ollama_client.py
+```
+
+## API Documentation
+
+The API documentation is automatically generated and available at http://localhost:8000/docs when the application is running.
+
+Key endpoints:
+
+- `POST /api/benchmark/run`: Run a benchmark with specified models and prompt
+- `GET /api/benchmark/history`: Get benchmark history
+- `GET /api/benchmark/detail/{benchmark_id}`: Get detailed results for a specific benchmark
+- `GET /api/benchmark/models`: Get list of available models
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
+Contributions are welcome! Please follow these steps:
+
+1. Check the development plan in `docs/development_plan.md`
+2. Write tests first (TDD approach)
+3. Implement the feature or fix
+4. Ensure all tests pass and code follows project guidelines
+5. Submit a Pull Request
 
 ## License
 
-MIT License
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Acknowledgments
+
+- [Ollama](https://ollama.ai) for making local LLMs accessible
+- [FastAPI](https://fastapi.tiangolo.com/) for the amazing web framework
+- [Chart.js](https://www.chartjs.org/) for visualization

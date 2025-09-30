@@ -1,0 +1,65 @@
+# File Patterns: **/*.py
+
+## Python & FastAPI Guidelines
+- Enforce a clean, modular design with clear separation of concerns.
+- Follow FastAPI best practices for route organization and dependency injection.
+- Use Pydantic models for request/response validation.
+- Implement proper exception handling and status codes.
+
+## Coding Practices
+- Implement rigorous Test-Driven Development (TDD).
+  - Write failing tests before implementing functionality.
+  - Ensure minimum 80% unit test coverage.
+  - Use pytest for testing.
+
+- Include comprehensive docstrings for all functions, classes, and modules.
+  - Follow Google docstring format.
+  - Clearly document purpose, parameters, return values, exceptions, and examples.
+  - Example:
+  ```python
+  def benchmark_model(model_name: str, prompt: str, **kwargs) -> dict:
+      """
+      Benchmark an Ollama model's performance.
+      
+      Args:
+          model_name: Name of the Ollama model to benchmark
+          prompt: The prompt to send to the model
+          **kwargs: Additional parameters to pass to the Ollama API
+          
+      Returns:
+          dict: A dictionary containing benchmark results including:
+               - response_text: The model's response
+               - time_taken: Total processing time in seconds
+               - tokens_per_second: Processing speed
+               
+      Raises:
+          ModelNotFoundError: If the specified model isn't available in Ollama
+          ConnectionError: If unable to connect to Ollama service
+          
+      Example:
+          >>> result = benchmark_model("llama2", "Explain quantum computing")
+          >>> print(f"Response time: {result['time_taken']:.2f}s")
+      """
+  ```
+
+- Add detailed logging statements at key execution points:
+  - Use structured logging with clear context.
+  - Log at appropriate levels (DEBUG, INFO, WARNING, ERROR, CRITICAL).
+  - Include request IDs for traceability.
+  - Format: `[Timestamp][Module][Severity][RequestID] Message`
+
+## Framework & Library Guidelines
+- FastAPI for API endpoints with proper dependency injection.
+- Pydantic for data validation and settings management.
+- SQLAlchemy for database operations (if applicable).
+- httpx for HTTP client requests.
+
+## Performance and Best Practices
+- Implement proper async/await patterns.
+- Use connection pooling for database and HTTP clients.
+- Implement caching where appropriate.
+- Follow Python's PEP 8 style guide.
+- Add type hints to all functions and methods.
+
+@file ../pyproject.toml
+@file ../requirements.txt 
